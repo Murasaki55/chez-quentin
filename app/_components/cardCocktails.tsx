@@ -43,7 +43,7 @@ export default async function Card() {
                     <summary>Cocktails sans alcool</summary>
                     <ul>
                         {mocktails.map((c) => (
-                            <li className="card row" key={c.id}>
+                            <li className="card cock row" key={c.id}>
                                 <div>
                                     <h1 className="card-title">{c.name}</h1>
                                     <p className="itemsCard">Ingrédient : {c.ingredients.join(", ")}</p>
@@ -66,7 +66,7 @@ export default async function Card() {
                     <summary>Les bombs</summary>
                     <ul>
                         {bomb.map((c) => (
-                            <li className="card row" key={c.id}>
+                            <li className="card cock row" key={c.id}>
                                 <div>
                                     <h1 className="card-title">{c.name}</h1>
                                     <p className="itemsCard">Ingrédient : {c.ingredients.join(", ")}</p>
@@ -89,7 +89,7 @@ export default async function Card() {
                     <summary>Bières</summary>
                     <ul>
                         {beer.map((c) => (
-                            <li className="card row" key={c.id}>
+                            <li className="card cock row" key={c.id}>
                                 <div>
                                     <h1 className="card-title">{c.name}</h1>
                                     <p className="itemsCard">Ingrédient : {c.ingredients.join(", ")}</p>

@@ -9,6 +9,13 @@
     margin-left: 36%;
 }
 
+.drink {
+  margin: 2%;
+  cursor:pointer;
+  flex: 0 0 30%;
+  text-align: center;
+}
+
 .itemsCard{
     margin-bottom: 30px;
     margin-top: 10px;

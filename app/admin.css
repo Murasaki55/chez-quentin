@@ -2,3 +2,16 @@
     margin-bottom: 2%;
     margin-top: 1%;
 }
+
+#drinks{
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-left: 10%;
+    margin-right: 10%;
+}
+
+.modalButton{
+    margin-top: 10%;
+}
