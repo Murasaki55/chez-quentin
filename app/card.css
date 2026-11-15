@@ -44,5 +44,12 @@ details{
     align-content: center;
     text-align: center;
 }
+.drink {
+  margin: 2%;
+  cursor:pointer;
+  flex: 0 0 30%;
+  text-align: center;
+}
+
 }
 
