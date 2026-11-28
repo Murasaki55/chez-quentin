@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+  remotePatterns: [
+    {
+      protocol: "https",
+      hostname: "2tkk2mwegvzemibq.public.blob.vercel-storage.com",
+    },
+  ],
+},
 };
+
 
 export default nextConfig;

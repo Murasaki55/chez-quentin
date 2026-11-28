@@ -2,10 +2,14 @@
 import { Cocktails } from "../_data/commande";
 import { UpdateCocktail } from "../_data/commande";
 import { Refresh } from "../_data/commande";
-import { useRef } from "react";
+import { useState,useRef } from "react";
+import type { PutBlobResult } from '@vercel/blob';
 
 export function CreateCocktails() {
     const dialogRef = useRef<HTMLDialogElement>(null);
+    const inputFileRef = useRef<HTMLInputElement>(null);
+    const [blob, setBlob] = useState<PutBlobResult | null>(null);
+
     return (
         <div>
             <button className="btn-primary" onClick={() => dialogRef.current?.showModal()}>Ajouter une boisson</button>
@@ -13,10 +17,27 @@ export function CreateCocktails() {
                 <form className="column" action={async (formData) => {
                 const name= formData.get("name") as string;
                 const ingredients= formData.get("ingredients") as string;
-                const image= formData.get("image") as string;
                 const type = formData.get("type") as string;
+                if (!inputFileRef.current?.files) {
+                    throw new Error('No file selected');
+                }
+        
+                const file = inputFileRef.current.files[0];
+        
+                const response = await fetch(
+                    `/api/upload?filename=${file.name}`,
+                    {
+                    method: 'POST',
+                    body: file,
+                    },
+                );
+                const newBlob = (await response.json()) as PutBlobResult;
+                setBlob(newBlob);
+
+                console.log(newBlob.url)
                 
-                await Cocktails(name, ingredients, image, type)
+                await Cocktails(name, ingredients, newBlob.url , type)
+
                 dialogRef.current?.close()
 
                 }}>
@@ -34,7 +55,13 @@ export function CreateCocktails() {
                         <option value={"beer"}>Bière</option>
                     </datalist>
                     <label>image_url</label>
-                    <input type="text" className="input" name="image"/>
+                    <input
+                        name="file"
+                        ref={inputFileRef}
+                        type="file"
+                        accept="image/jpeg, image/png, image/webp"
+                        required
+                    />
                     <div className="row modalButton">
                         <button type="submit" className="btn-success" >Ajouter la boisson</button>
                         <button type="button" className="btn-warning" onClick={() => dialogRef.current?.close()}>Annuler</button>
